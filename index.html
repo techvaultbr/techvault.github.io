@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechVault - Seu Cofre de Tecnologia</title>
+    <meta name="description" content="Curadoria premium de tecnologia. Reviews honestos, ofertas verificadas e conteúdo sem enrolação.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e1a;
+            color: #e4e4e7;
+            overflow-x: hidden;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        /* Gradient Background */
+        .hero-gradient {
+            background: radial-gradient(circle at 20% 50%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.1) 0%, transparent 50%);
+        }
+        
+        /* Grid Pattern */
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Glow Effect */
+        .glow {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        
+        /* Hover Effects */
+        .category-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #06b6d4 0%, #22c55e 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.4);
+        }
+        
+        /* Lock Icon Animation */
+        .lock-icon {
+            display: inline-block;
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-opacity-90 backdrop-blur-md bg-[#0a0e1a] border-b border-white border-opacity-10">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="text-2xl lock-icon">🔐</span>
+                    <span class="text-2xl font-mono font-bold bg-gradient-to-r from-cyan-400 to-green-400 bg-clip-text text-transparent">TechVault</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#sobre" class="text-gray-300 hover:text-cyan-400 transition">Sobre</a>
+                    <a href="#categorias" class="text-gray-300 hover:text-cyan-400 transition">Categorias</a>
+                    <a href="https://t.me/techvault" target="_blank" class="text-gray-300 hover:text-cyan-400 transition">Telegram</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient grid-pattern min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="opacity-0 animate-fadeInUp">
+                    <span class="inline-block px-4 py-2 bg-cyan-500 bg-opacity-10 border border-cyan-500 border-opacity-30 rounded-full text-cyan-400 text-sm font-mono mb-6">
+                        Curadoria Premium de Tecnologia
+                    </span>
+                </div>
+                
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 opacity-0 animate-fadeInUp delay-100">
+                    <span class="bg-gradient-to-r from-cyan-400 to-green-400 bg-clip-text text-transparent">
+                        Guardamos só o que vale a pena
+                    </span>
+                </h1>
+                
+                <p class="text-xl md:text-2xl text-gray-400 mb-12 opacity-0 animate-fadeInUp delay-200">
+                    Reviews honestos, ofertas verificadas e conteúdo tech sem enrolação.
+                    <br>
+                    <span class="text-cyan-400 font-mono">Zero porcaria.</span>
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center opacity-0 animate-fadeInUp delay-300">
+                    <a href="https://t.me/techvault" target="_blank" class="btn-primary px-8 py-4 rounded-lg font-semibold text-white inline-flex items-center justify-center space-x-2">
+                        <span>📱</span>
+                        <span>Entrar no Telegram</span>
+                    </a>
+                    <a href="#sobre" class="px-8 py-4 rounded-lg font-semibold bg-white bg-opacity-5 hover:bg-opacity-10 transition border border-white border-opacity-20 inline-flex items-center justify-center">
+                        Saber Mais
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-24 bg-[#0f1423]">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold mb-12 text-center">
+                    <span class="font-mono text-cyan-400">Por que</span> TechVault?
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="category-card p-8 rounded-xl bg-white bg-opacity-5 backdrop-blur">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h3 class="text-xl font-bold mb-3 font-mono text-cyan-400">Curadoria Real</h3>
+                        <p class="text-gray-400">Produtos testados e analisados. Nada de spam ou promoção falsa.</p>
+                    </div>
+                    
+                    <div class="category-card p-8 rounded-xl bg-white bg-opacity-5 backdrop-blur">
+                        <div class="text-4xl mb-4">💎</div>
+                        <h3 class="text-xl font-bold mb-3 font-mono text-green-400">Valor Garantido</h3>
+                        <p class="text-gray-400">Só entra no cofre o que realmente vale seu investimento.</p>
+                    </div>
+                    
+                    <div class="category-card p-8 rounded-xl bg-white bg-opacity-5 backdrop-blur">
+                        <div class="text-4xl mb-4">⚡</div>
+                        <h3 class="text-xl font-bold mb-3 font-mono text-cyan-400">Sem Enrolação</h3>
+                        <p class="text-gray-400">Informação direta, honesta e útil. Seu tempo é precioso.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categorias" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center">
+                    O que você encontra no <span class="font-mono text-cyan-400">Vault</span>
+                </h2>
+                <p class="text-gray-400 text-center mb-16 text-lg">Conteúdo organizado para quem valoriza qualidade</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="category-card p-6 rounded-xl bg-gradient-to-br from-cyan-500 from-opacity-10 to-transparent">
+                        <div class="text-3xl mb-4">📱</div>
+                        <h3 class="text-lg font-bold mb-2 font-mono">Reviews</h3>
+                        <p class="text-sm text-gray-400">Análises aprofundadas de produtos tech</p>
+                    </div>
+                    
+                    <div class="category-card p-6 rounded-xl bg-gradient-to-br from-green-500 from-opacity-10 to-transparent">
+                        <div class="text-3xl mb-4">🔥</div>
+                        <h3 class="text-lg font-bold mb-2 font-mono">Ofertas</h3>
+                        <p class="text-sm text-gray-400">Promoções verificadas e genuínas</p>
+                    </div>
+                    
+                    <div class="category-card p-6 rounded-xl bg-gradient-to-br from-cyan-500 from-opacity-10 to-transparent">
+                        <div class="text-3xl mb-4">💻</div>
+                        <h3 class="text-lg font-bold mb-2 font-mono">Setup</h3>
+                        <p class="text-sm text-gray-400">Equipamentos para produtividade</p>
+                    </div>
+                    
+                    <div class="category-card p-6 rounded-xl bg-gradient-to-br from-green-500 from-opacity-10 to-transparent">
+                        <div class="text-3xl mb-4">📚</div>
+                        <h3 class="text-lg font-bold mb-2 font-mono">Livros</h3>
+                        <p class="text-sm text-gray-400">Leitura essencial para devs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 hero-gradient">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Pronto para <span class="font-mono text-cyan-400">desbloquear</span> o vault?
+                </h2>
+                <p class="text-xl text-gray-400 mb-10">
+                    Junte-se a centenas de pessoas que confiam na nossa curadoria.
+                </p>
+                <a href="https://t.me/techvault" target="_blank" class="btn-primary px-10 py-5 rounded-lg font-semibold text-white inline-flex items-center space-x-3 text-lg">
+                    <span>🔓</span>
+                    <span>Abrir o TechVault</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-[#0f1423] border-t border-white border-opacity-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-6 md:mb-0">
+                    <span class="text-2xl">🔐</span>
+                    <span class="text-xl font-mono font-bold text-cyan-400">TechVault</span>
+                </div>
+                
+                <div class="flex space-x-6 mb-6 md:mb-0">
+                    <a href="https://t.me/techvault" target="_blank" class="text-gray-400 hover:text-cyan-400 transition">Telegram</a>
+                    <a href="https://instagram.com/techvault" target="_blank" class="text-gray-400 hover:text-cyan-400 transition">Instagram</a>
+                    <a href="mailto:contato@techvault.com.br" class="text-gray-400 hover:text-cyan-400 transition">Contato</a>
+                </div>
+                
+                <div class="text-gray-500 text-sm font-mono">
+                    © 2025 TechVault. Curadoria premium.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
